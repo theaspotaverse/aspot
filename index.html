@@ -2,13 +2,51 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ASpot Factory</title>
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #000; color: white; font-family: sans-serif; }
-        #bg-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
-        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 10; }
-        h1 { letter-spacing: 10px; font-weight: 200; font-size: 1.5rem; text-transform: uppercase; }
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            width: 100%; 
+            height: 100%; 
+            overflow: hidden; 
+            background-color: #000; 
+            color: white; 
+            font-family: sans-serif; 
+        }
+        
+        #bg-video {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            object-fit: cover; 
+            display: none; 
+            z-index: 1;
+        }
+
+        #overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            cursor: pointer; 
+            z-index: 10;
+            background-color: #000;
+        }
+
+        h1 { 
+            letter-spacing: 10px; 
+            font-weight: 200; 
+            font-size: 1.5rem; 
+            text-transform: uppercase; 
+        }
     </style>
 </head>
 <body>
@@ -18,7 +56,7 @@
     </div>
 
     <video id="bg-video" loop playsinline>
-        <source src="https://drive.google.com/uc?export=download&id=1_tPzbI5b9nydT0o80zDeuXhTUDKpXz8_" type="video/mp4">
+        <source src="therealaspotfactory2.mp4" type="video/mp4">
         Je browser ondersteunt geen video.
     </video>
 
@@ -26,6 +64,7 @@
         function start() {
             var video = document.getElementById("bg-video");
             var overlay = document.getElementById("overlay");
+            
             video.style.display = "block";
             video.play();
             overlay.style.display = "none";

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ASpot Factory</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #000; color: white; font-family: sans-serif; }
+        
+        /* De video vult het hele scherm en is standaard verborgen */
+        #bg-video {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; display: none;
+        }
+
+        /* Het startscherm: klik ergens om te beginnen */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 10;
+        }
+
+        h1 { letter-spacing: 10px; font-weight: 200; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="start()">
+        <h1>ENTER</h1>
+    </div>
+
+    <video id="bg-video" loop playsinline>
+        <source src="aspotfactory.MP4" type="video/mp4">
+    </video>
+
+    <script>
+        function start() {
+            var video = document.getElementById("bg-video");
+            var overlay = document.getElementById("overlay");
+            
+            video.style.display = "block";
+            video.play();
+            overlay.style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
